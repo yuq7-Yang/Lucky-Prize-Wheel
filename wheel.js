@@ -200,7 +200,6 @@
   function render(){
     if(!state)return;
     const r=route();
-    if(r==='admin'){location.replace('admin.html#/admin');return;}
     const active=r.startsWith('prizes')?'prizes':r==='invite'?'invite':'wheel';
     const body=active==='prizes'?prizes():active==='invite'?invites():r==='deal'?dealPage():wheelPage(r==='deal-wheel'?'deal':'pro');
     app.innerHTML='<header class="top"><span class="brand">CIBE广州展-万有引力嘉年华</span></header>'+body+nav(active);
@@ -282,7 +281,7 @@
     catch{if(seq===vendorSeq)out.textContent='展商信息加载失败，请重试';}
   }
   function imageData(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('图片读取失败，请重新选择'));reader.readAsDataURL(file);});}
-  // WGS84 equivalent of the GCJ-02 venue center used by geo.html.
+  // Venue center in WGS84, converted from GCJ-02 (23.100952, 113.360903).
   const venue={lat:23.1034987,lng:113.3554217,radius:1200};
   function locationPanel(){
     return '<div class="location-panel"><span data-location-status role="status" class="location-status '+locationStatus.tone+'">'+
